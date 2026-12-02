@@ -1,0 +1,21 @@
+import sqlite3
+from datetime import date
+
+db_name = "tuition_centre.db"    # database where the attendance record will be saved
+valid_status = ("Present", "Late", "Absent")
+
+def record_attendance(studentID, className, attendanceDate, status):        # function for recording the student's attendance
+
+    if status not in valid_status:
+        raise ValueError("invalid attendance status")       # checks whether the student is marked with valid attendance status
+
+    try:
+        date.fromisoformat(attendance_Date)                     # converts string attendance_Date into a date object
+    except ValueError:
+        raise ValueError("Date must be in YYYY-MM-DD format")    # validates attendance date to make sure it is in the correct format and is a real date
+
+    connection = sqlite3.connect(db_name)   # opens connection to the database
+    cursor = connection.cursor()   # to send sql commands to the database
+
+    try:
+        cursor.execute(
